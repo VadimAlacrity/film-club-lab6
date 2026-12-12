@@ -65,3 +65,6 @@ python export_openapi.py
    ```
 
    Затем на GitHub нажмите **Compare & pull request** и **Create pull request**.
+
+
+При проверке голосования можно использовать разные имена участников и сравнить порядок фильмов в рейтинге.
