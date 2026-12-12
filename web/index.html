@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Голосование киноклуба</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap"><p>Киноклуб</p><h1>Что посмотрим?</h1></div></header>
+  <main class="wrap">
+    <section aria-labelledby="proposal-title">
+      <h2 id="proposal-title">Предложить фильм</h2>
+      <form id="proposal">
+        <label>Название фильма<input name="title" maxlength="120" required></label>
+        <button>Добавить</button>
+      </form>
+    </section>
+    <section aria-labelledby="vote-title">
+      <h2 id="vote-title">Голосование</h2>
+      <p>Один голос на имя участника.</p>
+      <form id="vote">
+        <label>Имя участника<input name="voter" maxlength="120" required></label>
+        <label>Фильм<select name="film" required></select></label>
+        <button disabled>Проголосовать</button>
+      </form>
+      <h3>Результаты</h3>
+      <p id="empty" hidden>Предложений пока нет.</p>
+      <ol id="results"></ol>
+      <p id="status" role="status"></p>
+      <button id="refresh" type="button">Обновить результаты</button>
+    </section>
+  </main>
+</body>
+</html>
