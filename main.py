@@ -5,12 +5,20 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Path as ApiPath
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, StringConstraints
 
 ROOT = Path(__file__).resolve().parent
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 app = FastAPI(title="Голосование за фильм в киноклубе", version="1.0.0")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://vadimalacrity.github.io", "http://127.0.0.1:5173"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 class FilmInput(BaseModel):
