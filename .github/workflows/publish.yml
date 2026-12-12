@@ -81,9 +81,13 @@ jobs:
           trap 'docker logs film-club-smoke; docker rm -f film-club-smoke' EXIT
           curl --retry 10 --retry-all-errors --retry-delay 1 --max-time 3 -fsS http://127.0.0.1:8000/health
           curl -fsS http://127.0.0.1:8000/api/films
-      - name: Push the tested image
-        env:
-          IMAGE: ${{ steps.image.outputs.name }}
-        run: |
-          docker push "$IMAGE:latest"
-          docker push "$IMAGE:sha-$GITHUB_SHA"
+      - name: Publish the tested build to GHCR
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          provenance: false
+          tags: |
+            ${{ steps.image.outputs.name }}:latest
+            ${{ steps.image.outputs.name }}:sha-${{ github.sha }}
+          labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
